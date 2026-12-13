@@ -13,3 +13,6 @@ build/
 
 .pnpm/
 .pnpm-store/
+# Archivos generados
+*.tsbuildinfo
+next-env.d.ts

@@ -25,10 +25,11 @@ import {
 import Image from "next/image"
 import Link from "next/link"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { site, faqs } from "@/lib/site"
 
 export default function DepartamentosPlazaLanding() {
   // WhatsApp message and number
-  const whatsappNumber = "543426119494"
+  const whatsappNumber = site.whatsappNumber
   const whatsappMessage = encodeURIComponent("Hola Mónica, me gustaría hacer una consulta por un departamento")
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`
 
@@ -77,6 +78,9 @@ export default function DepartamentosPlazaLanding() {
           <Link href="#opiniones" className="text-sm font-medium hover:text-primary transition-colors">
             Opiniones
           </Link>
+          <Link href="#preguntas" className="text-sm font-medium hover:text-primary transition-colors">
+            Preguntas
+          </Link>
           <Link href="#reservas" className="text-sm font-medium hover:text-primary transition-colors">
             Reservas
           </Link>
@@ -105,6 +109,9 @@ export default function DepartamentosPlazaLanding() {
               </Link>
               <Link href="#opiniones" className="text-lg font-medium hover:text-primary transition-colors">
                 Opiniones
+              </Link>
+              <Link href="#preguntas" className="text-lg font-medium hover:text-primary transition-colors">
+                Preguntas
               </Link>
               <Link href="#reservas" className="text-lg font-medium hover:text-primary transition-colors">
                 Reservas
@@ -162,6 +169,9 @@ export default function DepartamentosPlazaLanding() {
                 </Badge>
                 <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
                   Departamentos Plaza
+                  <span className="block text-xl font-semibold text-muted-foreground mt-3 sm:text-2xl md:text-3xl">
+                    Alquiler temporario en Santo Tomé
+                  </span>
                 </h1>
                 <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl">
                   Alojamiento temporal en el corazón de Santo Tomé, Santa Fe. Departamentos completamente equipados para
@@ -172,7 +182,7 @@ export default function DepartamentosPlazaLanding() {
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <Button size="lg" className="gap-2" asChild>
                   <Link
-                    href="https://www.booking.com/hotel/ar/departamento-plaza-santo-tome-sta-fe.es.html?aid=356980&label=gog235jc-10CAsoDEIkZGVwYXJ0YW1lbnRvLXBsYXphLXNhbnRvLXRvbWUtc3RhLWZlSCxYA2gMiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuAKtuNnEBsACAdICJDMzYzUyMjgxLTE1ZDYtNDE4Zi05ZTI2LWM3OWIyM2ZlNDZiMNgCAeACAQ&sid=b024d5f1311f3e45ce4b82ceabd8d2b7&dest_id=-1015233&dest_type=city&dist=0&group_adults=6&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=6&req_children=0&room1=A%2CA%2CA%2CA%2CA%2CA&sb_price_type=total&sr_order=popularity&srepoch=1754684471&srpvid=0f8b8f174df30174&type=total&ucfs=1&"
+                    href={site.bookingUrl}
                     target="_blank"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -181,7 +191,7 @@ export default function DepartamentosPlazaLanding() {
                 </Button>
                 <Button variant="outline" size="lg" className="gap-2 bg-transparent" asChild>
                   <Link
-                    href="https://es-l.airbnb.com/rooms/1146271696337650454?source_impression_id=p3_1754684881_P3NgfTZEdWEYuEuw"
+                    href={site.airbnbUrl}
                     target="_blank"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -225,9 +235,9 @@ export default function DepartamentosPlazaLanding() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">
+                  <ul className="text-muted-foreground list-disc pl-5 space-y-1">
                     <li>1 cama de dos plazas y 2 camas de una plaza.</li>
-                  </p>
+                  </ul>
                 </CardContent>
               </Card>
 
@@ -240,9 +250,9 @@ export default function DepartamentosPlazaLanding() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">
+                  <ul className="text-muted-foreground list-disc pl-5 space-y-1">
                     <li>5 camas de una plaza (opción a 1 cama de dos plazas y 3 de una plaza).</li>
-                  </p>
+                  </ul>
                 </CardContent>
               </Card>
 
@@ -255,10 +265,10 @@ export default function DepartamentosPlazaLanding() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-muted-foreground">
+                  <ul className="text-muted-foreground list-disc pl-5 space-y-1">
                    <li>2 camas de una plaza.</li>
-                   <li>Kitchenette con heladera, anafe eléctrico, microondas y pava electrica</li>
-                  </p>
+                   <li>Kitchenette con heladera, anafe eléctrico, microondas y pava eléctrica</li>
+                  </ul>
                 </CardContent>
               </Card>
             </div>
@@ -433,7 +443,7 @@ export default function DepartamentosPlazaLanding() {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-primary" />
-                    <span>Centro de Santo Tomé</span>
+                    <span>{site.address.display}</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <Clock className="w-5 h-5 text-primary" />
@@ -447,7 +457,7 @@ export default function DepartamentosPlazaLanding() {
 
                 <Button className="gap-2" asChild>
                   <Link
-                    href="https://www.google.com/maps/place/31%C2%B039'50.7%22S+60%C2%B045'41.5%22W/@-31.6640553,-60.761814,211m/data=!3m1!1e3!4m4!3m3!8m2!3d-31.6640701!4d-60.7615318?entry=ttu&g_ep=EgoyMDI1MDgwNS4wIKXMDSoASAFQAw%3D%3D"
+                    href={site.mapsUrl}
                     target="_blank"
                   >
                     <MapPin className="w-4 h-4" />
@@ -458,7 +468,8 @@ export default function DepartamentosPlazaLanding() {
 
               <div className="relative">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d211.0!2d-60.7615318!3d-31.6640701!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDM5JzUwLjciUyA2MMKwNDUnNDEuNSJX!5e0!3m2!1ses!2sar!4v1234567890"
+                  src={site.mapsEmbedUrl}
+                  title={`Mapa: ${site.address.display}`}
                   width="100%"
                   height="400"
                   style={{ border: 0 }}
@@ -468,6 +479,27 @@ export default function DepartamentosPlazaLanding() {
                   className="rounded-lg shadow-lg"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section id="preguntas" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl mb-4">Preguntas Frecuentes</h2>
+            </div>
+
+            <div className="max-w-3xl mx-auto divide-y border rounded-lg">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group p-4">
+                  <summary className="cursor-pointer font-semibold list-none flex justify-between gap-4">
+                    <h3>{faq.q}</h3>
+                    <span className="text-primary group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p className="mt-3 text-muted-foreground">{faq.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -485,7 +517,7 @@ export default function DepartamentosPlazaLanding() {
               <div className="flex flex-col sm:flex-row gap-4 mt-8">
                 <Button size="lg" variant="secondary" className="gap-2" asChild>
                   <Link
-                    href="https://www.booking.com/hotel/ar/departamento-plaza-santo-tome-sta-fe.es.html?aid=356980&label=gog235jc-10CAsoDEIkZGVwYXJ0YW1lbnRvLXBsYXphLXNhbnRvLXRvbWUtc3RhLWZlSCxYA2gMiAEBmAEzuAEXyAEM2AED6AEB-AEBiAIBqAIBuAKtuNnEBsACAdICJDMzYzUyMjgxLTE1ZDYtNDE4Zi05ZTI2LWM3OWIyM2ZlNDZiMNgCAeACAQ&sid=b024d5f1311f3e45ce4b82ceabd8d2b7&dest_id=-1015233&dest_type=city&dist=0&group_adults=6&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=6&req_children=0&room1=A%2CA%2CA%2CA%2CA%2CA&sb_price_type=total&sr_order=popularity&srepoch=1754684471&srpvid=0f8b8f174df30174&type=total&ucfs=1&"
+                    href={site.bookingUrl}
                     target="_blank"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -499,7 +531,7 @@ export default function DepartamentosPlazaLanding() {
                   asChild
                 >
                   <Link
-                    href="https://es-l.airbnb.com/rooms/1146271696337650454?source_impression_id=p3_1754684881_P3NgfTZEdWEYuEuw"
+                    href={site.airbnbUrl}
                     target="_blank"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -540,11 +572,13 @@ export default function DepartamentosPlazaLanding() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Phone className="w-5 h-5 text-primary" />
-                    <span className="text-lg">+54 9 342 6119494</span>
+                    <a href={`tel:${site.phone}`} className="text-lg hover:underline">
+                      {site.phoneDisplay}
+                    </a>
                   </div>
                   <div className="flex items-center gap-3">
                     <MapPin className="w-5 h-5 text-primary" />
-                    <span className="text-lg">Santo Tomé, Santa Fe, Argentina</span>
+                    <address className="text-lg not-italic">{site.address.display}</address>
                   </div>
                 </CardContent>
               </Card>
@@ -566,7 +600,7 @@ export default function DepartamentosPlazaLanding() {
 
       {/* Footer */}
       <footer className="flex flex-col gap-2 sm:flex-row py-6 w-full shrink-0 items-center px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">© 2024 Departamentos Plaza. Todos los derechos reservados.</p>
+        <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Departamentos Plaza. Todos los derechos reservados.</p>
         <nav className="sm:ml-auto flex gap-4 sm:gap-6">
           <Link href="#" className="text-xs hover:underline underline-offset-4">
             Términos de Servicio
