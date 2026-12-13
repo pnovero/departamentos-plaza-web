@@ -23,6 +23,8 @@ export const site = {
   bookingUrl: "https://www.booking.com/hotel/ar/departamento-plaza-santo-tome-sta-fe.es.html",
   airbnbUrl: "https://www.airbnb.com.ar/rooms/1146271696337650454",
   ogImage: "/images/Frente.jpeg",
+  checkinTime: "13:00",
+  checkoutTime: "10:00",
 }
 
 export const units = [
@@ -92,8 +94,12 @@ export const faqs = [
     a: "Sí. Estamos en una zona de fácil acceso desde las rutas principales y contamos con estacionamiento (con reserva previa y pago aparte). Muchos huéspedes motociclistas y viajeros de paso eligen Departamentos Plaza por la practicidad para llegar y salir.",
   },
   {
+    q: "¿Cuál es el horario de check-in y check-out?",
+    a: `El check-in es a partir de las ${site.checkinTime} h y el check-out hasta las ${site.checkoutTime} h.`,
+  },
+  {
     q: "¿Cómo es el check-in?",
-    a: "El check-in es autónomo (self check-in), así que podés acceder de forma flexible sin necesidad de coordinar una entrega de llaves.",
+    a: `El check-in es autónomo (self check-in) a partir de las ${site.checkinTime} h, así que podés acceder de forma flexible sin necesidad de coordinar una entrega de llaves.`,
   },
   {
     q: "¿Aceptan estadías largas?",
