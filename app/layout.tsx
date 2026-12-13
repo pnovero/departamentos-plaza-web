@@ -58,7 +58,7 @@ const jsonLd = {
       address,
       geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
       hasMap: site.mapsUrl,
-      sameAs: [site.bookingUrl, site.airbnbUrl],
+      sameAs: [site.mapsUrl, site.bookingUrl, site.airbnbUrl],
       amenityFeature: amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
       containsPlace: units.map((u) => ({
         '@type': 'Apartment',

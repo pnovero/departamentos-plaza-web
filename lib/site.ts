@@ -18,7 +18,8 @@ export const site = {
     display: "Centenario 1842, S3016IWR Santo Tomé, Santa Fe",
   },
   geo: { lat: -31.6640701, lng: -60.7615318 },
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Centenario+1842%2C+S3016IWR+Santo+Tom%C3%A9%2C+Santa+Fe",
+  // Ficha de Perfil de Empresa de Google
+  mapsUrl: "https://share.google/KOarpuKFGnfzt1t3K",
   mapsEmbedUrl: "https://www.google.com/maps?q=Centenario+1842%2C+S3016IWR+Santo+Tom%C3%A9%2C+Santa+Fe&z=17&output=embed",
   bookingUrl: "https://www.booking.com/hotel/ar/departamento-plaza-santo-tome-sta-fe.es.html",
   airbnbUrl: "https://www.airbnb.com.ar/rooms/1146271696337650454",
