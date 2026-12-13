@@ -66,6 +66,8 @@ const jsonLd = {
         description: u.beds,
         occupancy: { '@type': 'QuantitativeValue', maxValue: u.maxGuests },
       })),
+      checkinTime: site.checkinTime,
+      checkoutTime: site.checkoutTime,
       paymentAccepted: 'Efectivo, Transferencia bancaria',
       availableLanguage: ['es'],
       areaServed: 'Santo Tomé, Santa Fe, Argentina',
